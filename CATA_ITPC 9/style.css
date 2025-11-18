@@ -1,0 +1,87 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND GRADIENT */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Poppins", sans-serif;
+
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+}
+
+/* GLASS CARD */
+.glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    padding: 50px 70px;
+    border-radius: 22px;
+    text-align: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.25);
+
+    animation: fadeUp 1.3s ease-out forwards;
+
+    /* Glow border effect */
+    position: relative;
+}
+
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 2px;
+    background: linear-gradient(135deg, #ffffff50, #ffffff10);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+/* LOGO */
+.logo {
+    width: 180px;
+    height: auto;
+    margin-bottom: 25px;
+
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* Hover glow */
+.logo:hover {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+/* TEXT STYLING */
+.subtitle {
+    font-size: 1.2rem;
+    color: #ffffff;
+    line-height: 1.6;
+    letter-spacing: 0.4px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
